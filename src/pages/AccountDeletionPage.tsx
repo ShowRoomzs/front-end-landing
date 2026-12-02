@@ -5,7 +5,6 @@ import { Header } from "@/components/layout/Header"
 import { Link } from "react-router-dom"
 import { ROUTES, WEB_WITHDRAWAL_URL } from "@/config/links"
 import { BUSINESS as B } from "@/constants/business"
-import { PLACEHOLDER as P } from "@/constants/placeholders"
 import { usePageTitle } from "@/hooks/usePageTitle"
 
 /*
@@ -13,6 +12,15 @@ import { usePageTitle } from "@/hooks/usePageTitle"
  * 플레이 요건: 로그인 없이 열리고, 스토어의 앱 · 개발자 이름이 보이고, 삭제 요청 방법과
  * 삭제 · 보관되는 데이터를 적는다. 삭제 · 보관 문구는 앱의 탈퇴 확인 화면(C15-4)과 같게 둔다.
  */
+
+/** 개인정보처리방침 v1.0(2026-11-28 시행) 4장 ② — 소비자 탈퇴 뒤 남는 기록 */
+const RETAINED = [
+  "계약 또는 청약철회 등에 관한 기록(구매자 · 수령인 정보, 주문 · 취소 · 교환 · 환불 정보): 5년 — 전자상거래법 시행령 제6조",
+  "대금결제 및 재화 등의 공급에 관한 기록(결제 정보, 송장번호): 5년 — 같은 시행령 제6조",
+  "소비자의 불만 또는 분쟁처리에 관한 기록(문의 내용, 상담 · 처리 기록): 3년 — 같은 시행령 제6조",
+  "환불 계좌 정보: 환급 송금이 끝나면 바로 파기(결제 기록에 포함된 부분은 위 5년)",
+  "관계 법령 위반으로 수사 · 조사가 진행 중이면 끝날 때까지 보관",
+]
 
 const DELETED = [
   "닉네임 · 프로필 사진 등 회원 정보",
@@ -32,7 +40,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function AccountDeletionPage() {
   usePageTitle("SHOWROOMZ 계정 삭제 안내")
-  const retentionDecided = !P.accountRetention.startsWith("[")
 
   return (
     <>
@@ -103,10 +110,14 @@ export function AccountDeletionPage() {
 
           <Section title="보관되는 데이터">
             <p>
-              주문 · 결제 기록은 전자상거래법에 따라 법정 기간 동안 분리 보관한
-              뒤 파기합니다.
+              탈퇴하면 회원 정보는 바로 파기합니다. 다만 아래 기록은 법령에 따라
+              분리 보관한 뒤 기간이 지나면 파기합니다.
             </p>
-            {retentionDecided && <p>{P.accountRetention}</p>}
+            <ul className="list-disc pl-5">
+              {RETAINED.map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             <p>
               보관 항목과 기간은{" "}
               <Link
@@ -122,8 +133,8 @@ export function AccountDeletionPage() {
           <Section title="탈퇴 전에 확인해 주세요">
             <ul className="list-disc pl-5">
               <li>
-                진행 중인 주문 · 반품 · 교환이 있으면 끝난 뒤에 탈퇴할 수
-                있습니다.
+                진행 중인 주문 · 반품, 결제하지 않은 재발송비, 송금 대기 중인
+                환급금이 있으면 정리된 뒤에 탈퇴할 수 있습니다.
               </li>
               <li>
                 같은 계정으로 다시 가입할 수 있지만, 이전 활동 기록은 복구되지
