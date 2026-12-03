@@ -91,3 +91,68 @@
     cursor: pointer;
   }
 }
+
+/* 약관 · 방침 본문 HTML(/privacy · /terms) — 본문에는 스타일이 없고 여기서만 입힌다 */
+.terms-html {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--color-gray-8);
+}
+.terms-html h1,
+.terms-html h2,
+.terms-html h3,
+.terms-html h4 {
+  margin: 28px 0 8px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.terms-html h1 {
+  font-size: 20px;
+}
+.terms-html h2 {
+  font-size: 17px;
+}
+.terms-html h3,
+.terms-html h4 {
+  font-size: 15px;
+}
+.terms-html > :first-child {
+  margin-top: 0;
+}
+.terms-html p {
+  margin: 0 0 10px;
+}
+.terms-html ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.terms-html strong {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.terms-html .terms-table {
+  margin: 12px 0 16px;
+  overflow-x: auto;
+}
+.terms-html table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.terms-html th,
+.terms-html td {
+  max-width: 360px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-gray-2);
+  text-align: left;
+  vertical-align: top;
+}
+.terms-html th {
+  background: var(--color-gray-1);
+  color: var(--color-gray-8);
+  font-weight: 600;
+}

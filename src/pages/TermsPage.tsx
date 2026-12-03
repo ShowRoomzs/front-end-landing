@@ -6,6 +6,8 @@ import { BUSINESS as B } from "@/constants/business"
 import {
   formatDate,
   getEffectiveTerms,
+  isHtmlContent,
+  sanitizeTermsHtml,
   splitArticles,
   type TermsDocumentDetail,
   type TermsType,
@@ -21,7 +23,8 @@ type State =
   | { status: "loading" }
   | { status: "error" }
   | { status: "empty" }
-  | { status: "ready"; doc: TermsDocumentDetail }
+  /** html — 본문이 HTML이면 거른 결과, 평문이면 null(조 단위로 나눠 그린다) */
+  | { status: "ready"; doc: TermsDocumentDetail; html: string | null }
 
 const TITLE: Record<TermsType, string> = {
   TERMS_OF_SERVICE: "이용약관",
@@ -37,9 +40,13 @@ export function TermsPage({ type }: { type: TermsType }) {
     const controller = new AbortController()
     setState({ status: "loading" })
     getEffectiveTerms(type, controller.signal)
-      .then(doc =>
-        setState(doc ? { status: "ready", doc } : { status: "empty" })
-      )
+      .then(async doc => {
+        if (!doc) return setState({ status: "empty" })
+        const html = isHtmlContent(doc.content)
+          ? await sanitizeTermsHtml(doc.content)
+          : null
+        if (!controller.signal.aborted) setState({ status: "ready", doc, html })
+      })
       .catch(() => {
         if (!controller.signal.aborted) setState({ status: "error" })
       })
@@ -84,7 +91,15 @@ export function TermsPage({ type }: { type: TermsType }) {
             </p>
           )}
 
-          {state.status === "ready" && (
+          {state.status === "ready" && state.html !== null && (
+            <div
+              className="terms-html"
+              // sanitizeTermsHtml로 허용 태그 · colspan · rowspan만 남긴 본문이다
+              dangerouslySetInnerHTML={{ __html: state.html }}
+            />
+          )}
+
+          {state.status === "ready" && state.html === null && (
             <div className="flex flex-col gap-6">
               {splitArticles(state.doc.content).map((article, index) => (
                 <section key={index} className="flex flex-col gap-2">

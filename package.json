@@ -14,6 +14,7 @@
     "extract-design": "node scripts/extract-design.mjs"
   },
   "dependencies": {
+    "dompurify": "^3.5.0",
     "pretendard": "1.3.9",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

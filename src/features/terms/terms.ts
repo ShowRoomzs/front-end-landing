@@ -66,3 +66,53 @@ export function splitArticles(content: string) {
 export function formatDate(date: string) {
   return date.replaceAll("-", ".")
 }
+
+/*
+ * 본문 HTML(2026-12-03 요청서 D) — 처리방침 표 8개를 살리려고 본문을 HTML로 저장한다.
+ * 서버(D-1 · D-2)가 아직 평문만 저장하는 동안에도 깨지지 않게, 본문이 HTML일 때만 이 경로를 탄다.
+ * 서버가 본문 형식 값(TEXT / HTML)을 주기 시작하면 그 값을 우선한다.
+ */
+const HTML_BLOCK = /<(p|h[1-4]|ul|table|br|strong)[\s>/]/i
+
+export function isHtmlContent(content: string) {
+  const trimmed = content.trim()
+  return trimmed.startsWith("<") && HTML_BLOCK.test(trimmed)
+}
+
+const ALLOWED_TAGS = [
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "p",
+  "ul",
+  "li",
+  "table",
+  "thead",
+  "tbody",
+  "tr",
+  "th",
+  "td",
+  "br",
+  "strong",
+]
+
+/**
+ * 서버도 sanitize하지만 화면에서 한 번 더 거른다 — 허용 태그 · colspan · rowspan만 남기고
+ * 링크 · 스타일 · 이벤트 속성은 버린다. 표는 가로 스크롤 상자로 감싼다(5열 표).
+ */
+export async function sanitizeTermsHtml(content: string) {
+  const { default: DOMPurify } = await import("dompurify")
+  const clean = DOMPurify.sanitize(content, {
+    ALLOWED_TAGS,
+    ALLOWED_ATTR: ["colspan", "rowspan"],
+  })
+  const doc = new DOMParser().parseFromString(clean, "text/html")
+  doc.querySelectorAll("table").forEach(table => {
+    const box = doc.createElement("div")
+    box.className = "terms-table"
+    table.replaceWith(box)
+    box.appendChild(table)
+  })
+  return doc.body.innerHTML
+}
