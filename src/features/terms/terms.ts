@@ -15,7 +15,11 @@ type TermsDocument = {
   effectiveDate: string
 }
 
-export type TermsDocumentDetail = TermsDocument & { content: string }
+export type TermsDocumentDetail = TermsDocument & {
+  content: string
+  /** 본문 형식(백엔드 bbdaec6a · V238) — 그 전 서버는 이 값을 주지 않는다 */
+  contentFormat?: "TEXT" | "HTML" | null
+}
 
 async function getJson<T>(path: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, { signal })
@@ -73,6 +77,12 @@ export function formatDate(date: string) {
  * 서버가 본문 형식 값(TEXT / HTML)을 주기 시작하면 그 값을 우선한다.
  */
 const HTML_BLOCK = /<(p|h[1-4]|ul|table|br|strong)[\s>/]/i
+
+/** 서버 형식 값을 우선하고, 없으면 본문 모양으로 가린다 */
+export function isHtmlDocument(doc: TermsDocumentDetail) {
+  if (doc.contentFormat) return doc.contentFormat === "HTML"
+  return isHtmlContent(doc.content)
+}
 
 export function isHtmlContent(content: string) {
   const trimmed = content.trim()

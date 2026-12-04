@@ -6,7 +6,7 @@ import { BUSINESS as B } from "@/constants/business"
 import {
   formatDate,
   getEffectiveTerms,
-  isHtmlContent,
+  isHtmlDocument,
   sanitizeTermsHtml,
   splitArticles,
   type TermsDocumentDetail,
@@ -42,7 +42,7 @@ export function TermsPage({ type }: { type: TermsType }) {
     getEffectiveTerms(type, controller.signal)
       .then(async doc => {
         if (!doc) return setState({ status: "empty" })
-        const html = isHtmlContent(doc.content)
+        const html = isHtmlDocument(doc)
           ? await sanitizeTermsHtml(doc.content)
           : null
         if (!controller.signal.aborted) setState({ status: "ready", doc, html })
