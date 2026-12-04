@@ -25,6 +25,9 @@ const RETAINED = [
 const DELETED = [
   "닉네임 · 프로필 사진 등 회원 정보",
   "팔로잉 · 좋아요 · 장바구니 등 활동 기록",
+  // 처리방침 v1.1 4장 — 저장한 배송지는 탈퇴 시 파기(주문에 쓴 수령인 정보는 거래기록으로 보관)
+  "저장한 배송지",
+  "앱 알림을 받기 위한 기기 식별값",
 ]
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
