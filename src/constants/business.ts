@@ -8,10 +8,11 @@ export const BUSINESS = {
   // 통신판매업신고증(용인시 수지구청, 2026.11.25 발급) 번호
   mailOrderNumber: "제2026-용인수지-3777호",
   phone: "010-3325-6416",
-  // 고객센터 메일(2026-11-25 대표 확정) — 푸터 문의 · 계정 삭제 요청 창구
-  email: "official.showroomz@gmail.com",
-  address:
-    "경기도 용인시 수지구 죽전로 152, 글로컬산학협력단 B211-3호(죽전동, 단국대학교)",
+  // 고객센터 메일 — 푸터 문의 · 계정 삭제 요청 창구. 2026-12-16 대표 요청으로 회사 도메인 메일로 교체
+  // (AWS Activate 심사가 Gmail 같은 무료 메일이 있으면 반려한다)
+  email: "contact@showroomz.co.kr",
+  // 2026-12-16 대표 요청 표기(괄호 속 「죽전동, 단국대학교」 뺌)
+  address: "경기도 용인시 수지구 죽전로 152, 글로컬산학협력단 B211-3호",
   // 민원 책임 고지 — 중개위탁판매라 거래 책임과 배송 · 교환 · 환불 · 민원 처리를 쇼룸즈가 진다 (2026-11-20 지시 문구 그대로).
   // 소비자 앱 · 웹(front-end BUSINESS_INFO.responsibilityNotice)과 같은 문장이다.
   responsibilityNotice:

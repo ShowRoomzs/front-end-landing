@@ -6,8 +6,8 @@ export const PLACEHOLDER = {
   legalNotice: "[법률 검토 후 확정 문구]",
 
   // FAQ answers
-  feePolicy: "[정식 수수료 정책 입력]",
-  launchSchedule: "[서비스 오픈 일정 입력]",
+  feePolicy: "정식 오픈 후 거래 수수료 2%", // 2026-12-16 대표
+  launchSchedule: "2027년 1월 정식 오픈 예정", // 2026-12-16 대표
   brandReviewCriteria: "[입점 심사 기준 입력]",
   brandMatching: "[베타 기간 인플루언서 연결 방식 입력]",
   influencerEligibility: "[신청 조건 입력]",

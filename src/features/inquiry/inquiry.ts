@@ -1,12 +1,14 @@
 // 문의하기 — 연동 가이드 v0.2(2026.11.05). Google Apps Script 웹앱이 시트에 적고 회사 메일로 알린다.
 // 소개서 받기(features/deck)도 같은 웹앱으로 보낸다.
 
+import { BUSINESS } from "@/constants/business"
+
 /** Apps Script 웹앱 배포 URL (official.showroomz@gmail.com · 시트 「SHOWROOMZ 랜딩 문의」) */
 export const INQUIRY_ENDPOINT =
   "https://script.google.com/macros/s/AKfycbzI4TATOC7tnllSecg_ydqJdVJNq-iUT6gh4O7m67Tn3T_8LCC7za31OlPAQC1LsfBJ3w/exec"
 
-/** 전송 실패 안내에 보여 줄 회사 메일 */
-export const INQUIRY_MAIL = "official.showroomz@gmail.com"
+/** 전송 실패 안내에 보여 줄 회사 메일 (푸터와 같은 주소) */
+export const INQUIRY_MAIL = BUSINESS.email
 
 /** 유입 페이지 — 모바일 레이아웃(≤720px)에서는 `-m`을 붙여 보낸다 */
 export type InquiryPage = "main" | "brand" | "influencer"
