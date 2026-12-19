@@ -8,7 +8,7 @@ import {
   StackedBar,
   StatTile,
 } from "@/components/examples/ExampleParts"
-import { PLACEHOLDER as P } from "@/constants/placeholders"
+import { EXAMPLE as E } from "@/constants/placeholders"
 
 export function ShowroomSetupExample() {
   return (
@@ -83,9 +83,9 @@ export function ProposalExample() {
               진정 3종 세트 공구
             </span>
             <span>
-              기간 {P.period} · 공구가 {P.price}
+              기간 {E.period} · 공구가 {E.price}
             </span>
-            <span>내 수익 조건 {P.terms}</span>
+            <span>내 수익 조건 {E.rewardTerms}</span>
           </div>
         </div>
         <div className="flex gap-2">
@@ -169,17 +169,17 @@ export function RewardExample() {
       <div className="flex flex-col gap-2.5 text-[13px] text-gray-7">
         <div className="flex justify-between">
           <span>판매 리워드</span>
-          <span>{P.amount}</span>
+          <span>{E.salesReward}</span>
         </div>
         <div className="flex justify-between">
           <span>
             고정 지급비 <span className="text-gray-5">· 브랜드 직접 지급</span>
           </span>
-          <span>{P.amount}</span>
+          <span>{E.fixedFee}</span>
         </div>
         <div className="flex justify-between border-t border-gray-1 pt-2.5 text-[15px] font-extrabold text-ink">
           <span>총 리워드</span>
-          <span className="text-accent-text">{P.amount}</span>
+          <span className="text-accent-text">{E.totalReward}</span>
         </div>
       </div>
       <div className="flex flex-col gap-2.5 border-t border-gray-1 pt-1 text-[13px]">
@@ -191,7 +191,7 @@ export function RewardExample() {
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-dot-blue" />
           <span className="flex-1">정산</span>
-          <span className="text-gray-6">{P.settlementDate}</span>
+          <span className="text-gray-6">{E.settlementDate}</span>
         </div>
       </div>
     </ExampleCard>

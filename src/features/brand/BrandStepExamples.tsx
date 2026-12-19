@@ -8,7 +8,7 @@ import {
   SignatureRow,
   StackedBar,
 } from "@/components/examples/ExampleParts"
-import { PLACEHOLDER as P } from "@/constants/placeholders"
+import { EXAMPLE as E } from "@/constants/placeholders"
 
 function Field({
   label,
@@ -71,8 +71,8 @@ export function ProposalExample() {
         좋아요. 공구가랑 기간 조건 확인할게요.
       </div>
       <div className="self-end rounded-xl border border-dashed border-accent bg-accent-soft px-3.5 py-2.5 text-[13px] leading-[1.5] text-gray-8">
-        <b className="text-accent-text">조건 제안</b> · 기간 {P.period} · 공구가{" "}
-        {P.price}
+        <b className="text-accent-text">조건 제안</b> · 기간 {E.period} · 공구가{" "}
+        {E.price}
       </div>
     </ExampleCard>
   )
@@ -91,15 +91,15 @@ export function ContractExample() {
         <div className="flex flex-col gap-1.5 text-[13px] text-gray-7">
           <div className="flex justify-between">
             <span>공구 기간</span>
-            <span>{P.period}</span>
+            <span>{E.period}</span>
           </div>
           <div className="flex justify-between">
             <span>공구가 · 수량</span>
-            <span>{P.terms}</span>
+            <span>{E.priceQuantity}</span>
           </div>
           <div className="flex justify-between">
             <span>인플루언서 수익 조건</span>
-            <span>{P.terms}</span>
+            <span>{E.rewardTerms}</span>
           </div>
         </div>
         <SignatureRow />
@@ -136,8 +136,8 @@ export function SalesExample() {
       <ExampleCard className="gap-2.5 p-[18px] text-[13px]">
         {[
           { color: "#2F9E44", label: "공구 종료", value: "완료" },
-          { color: "#1C7ED6", label: "정산", value: P.settlementDate },
-          { color: "#CED4DA", label: "정산 금액", value: P.amount },
+          { color: "#1C7ED6", label: "정산", value: E.settlementDate },
+          { color: "#CED4DA", label: "정산 금액", value: E.brandSettlement },
         ].map(row => (
           <div key={row.label} className="flex items-center gap-2">
             <span

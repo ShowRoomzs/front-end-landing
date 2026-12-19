@@ -10,7 +10,7 @@ import { Stepper } from "@/components/stepper/Stepper"
 import { CtaLink } from "@/components/ui/CtaLink"
 import { Eyebrow, HeroBadge, SectionTitle } from "@/components/ui/Typography"
 import { PARTNER_CENTER_LOGIN_URL } from "@/config/links"
-import { PLACEHOLDER as P } from "@/constants/placeholders"
+import { decided, PLACEHOLDER as P } from "@/constants/placeholders"
 import { BrandConsoleExample } from "@/features/brand/BrandConsoleExample"
 import { BrandHeroVisual } from "@/features/brand/BrandHeroVisual"
 import { BRAND_STEPS } from "@/features/brand/brandSteps"
@@ -49,7 +49,7 @@ const FAQ = [
     a: `현재는 뷰티 카테고리 브랜드를 대상으로 운영합니다. ${P.brandReviewCriteria}`,
   },
   { q: "함께할 인플루언서는 어떻게 구하나요?", a: P.brandMatching },
-]
+].filter(item => decided(item.a))
 
 export function BrandPage() {
   usePageTitle("SHOWROOMZ 브랜드 입점")
@@ -134,7 +134,7 @@ export function BrandPage() {
               쇼룸즈에서 운영하세요
             </>
           }
-          lead={`베타 기간 거래 수수료 0% (PG 결제 수수료 별도) · ${P.brandBetaPeriod}`}
+          lead={`베타 기간 거래 수수료 0% (PG 결제 수수료 별도)${decided(P.brandBetaPeriod) ? ` · ${P.brandBetaPeriod}` : ""}`}
           cta={{ label: CTA_LABEL, to: PARTNER_CENTER_LOGIN_URL }}
           secondary={
             <DeckButton page="brand" audience="brand" variant="outline-dark" />

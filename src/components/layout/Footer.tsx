@@ -1,12 +1,7 @@
 import { Link } from "react-router-dom"
 import { ROUTES } from "@/config/links"
 import { BUSINESS as B } from "@/constants/business"
-import { PLACEHOLDER as P } from "@/constants/placeholders"
-
-/** A value still in its "[...]" placeholder form is left out of the footer until it is decided. */
-function decided(value: string) {
-  return !value.startsWith("[")
-}
+import { decided, PLACEHOLDER as P } from "@/constants/placeholders"
 
 /** Joins the label-value pairs that are decided with " · ". */
 function line(items: [label: string, value: string][]) {

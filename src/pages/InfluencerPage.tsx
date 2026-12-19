@@ -16,7 +16,7 @@ import {
   SectionTitle,
 } from "@/components/ui/Typography"
 import { STUDIO_LOGIN_URL } from "@/config/links"
-import { PLACEHOLDER as P } from "@/constants/placeholders"
+import { decided, PLACEHOLDER as P } from "@/constants/placeholders"
 import { StudioConsoleExample } from "@/features/influencer/StudioConsoleExample"
 import { INFLUENCER_STEPS } from "@/features/influencer/influencerSteps"
 import { DeckButton } from "@/features/deck/DeckButton"
@@ -47,7 +47,7 @@ const FAQ = [
   { q: "팔로워가 많지 않아도 신청할 수 있나요?", a: P.influencerEligibility },
   { q: "정산은 언제, 어떻게 받나요?", a: P.influencerSettlement },
   { q: "사업자가 없어도 참여할 수 있나요?", a: P.influencerTax },
-]
+].filter(item => decided(item.a))
 
 export function InfluencerPage() {
   usePageTitle("SHOWROOMZ 인플루언서 신청")
@@ -94,7 +94,9 @@ export function InfluencerPage() {
                 audience="influencer"
                 variant="outline"
               />
-              <p className="text-[14px] text-muted">{P.influencerTarget}</p>
+              {decided(P.influencerTarget) && (
+                <p className="text-[14px] text-muted">{P.influencerTarget}</p>
+              )}
             </div>
           </div>
           <div className="flex min-w-0 flex-[1_1_600px] justify-center">
@@ -165,7 +167,7 @@ export function InfluencerPage() {
               쇼룸에서 시작하세요
             </>
           }
-          lead={P.influencerBetaLine}
+          lead={decided(P.influencerBetaLine) ? P.influencerBetaLine : undefined}
           cta={{ label: CTA_LABEL, to: STUDIO_LOGIN_URL }}
           secondary={
             <DeckButton

@@ -8,21 +8,45 @@ export const PLACEHOLDER = {
   // FAQ answers
   feePolicy: "정식 오픈 후 거래 수수료 2%", // 2026-12-16 대표
   launchSchedule: "2027년 1월 정식 오픈 예정", // 2026-12-16 대표
-  brandReviewCriteria: "[입점 심사 기준 입력]",
+  // 12-19 대표: 신청 조건 · 정산 · 세무 문구 · 예시 카드는 약관(파트너센터 v1.3 · 쇼룸스튜디오 v1.3) 기준으로 채운다.
+  // 연결 방식 · 모집 기간 · 신청 대상 · 초기 혜택은 정해질 때까지 「[...]」로 두고 화면에서 숨긴다(decided).
+  brandReviewCriteria:
+    "유효한 사업자등록이 있는 법인 · 개인사업자 · 간이과세자라면 신청할 수 있고, 운영팀 심사 후 승인됩니다.", // 파트너센터 약관 제7조②
   brandMatching: "[베타 기간 인플루언서 연결 방식 입력]",
-  influencerEligibility: "[신청 조건 입력]",
-  influencerSettlement: "[정산 주기 · 방식 입력]",
-  influencerTax: "[세무 자문 후 확정 문구 입력]",
+  // 쇼룸스튜디오 약관 제7조② · 제9조
+  influencerEligibility:
+    "팔로워 수 기준은 따로 없습니다. 만 19세 이상으로 본인확인을 마치면 신청할 수 있고, 운영팀 심사 후 승인됩니다.",
+  // 쇼룸스튜디오 약관 제20조① · 제21조②
+  influencerSettlement:
+    "공동구매가 끝나고 모든 주문이 마무리되면 정산서가 만들어집니다. 3영업일 동안 금액을 확인한 뒤 확정되고, 확정일부터 3영업일 안에 등록한 계좌로 입금됩니다.",
+  // 쇼룸스튜디오 약관 제6조⑤ · 제21조⑤
+  influencerTax:
+    "네, 참여할 수 있습니다. 사업자가 아니면 리워드에서 소득세 · 지방소득세 3.3%를 원천징수한 뒤 지급하고 원천징수영수증을 발급합니다. 사업자라면 리워드 전액을 받고 세금계산서를 발행해 제출합니다. 리워드를 반복해서 받으면 사업자등록 의무가 생길 수 있습니다.",
 
   // Hero / bottom CTA lines
   influencerTarget: "[신청 대상 한 줄 — 예: 인스타그램 뷰티 인플루언서]",
   brandBetaPeriod: "[베타 모집 기간 입력]",
   influencerBetaLine: "[모집 기간 · 초기 혜택 등 한 줄]",
 
-  // Stepper example cards
-  period: "[기간]",
-  terms: "[조건]",
-  price: "[가격]",
-  settlementDate: "[정산 예정일]",
-  amount: "[금액]",
+} as const
+
+/** A value still in its "[...]" placeholder form is left off the page until it is decided. */
+export function decided(value: string) {
+  return !value.startsWith("[")
+}
+
+/**
+ * Stepper example cards — sample numbers for one 45,900원 공구 (100개 판매, 리워드 10%).
+ * 정산 흐름은 약관 기준: 정산 확인 3영업일 → 확정 후 3영업일 안에 지급.
+ */
+export const EXAMPLE = {
+  period: "12.01 ~ 12.07",
+  price: "45,900원",
+  priceQuantity: "45,900원 · 300개",
+  rewardTerms: "판매 리워드 10%",
+  settlementDate: "확정 후 3영업일 안에 입금",
+  brandSettlement: "거래액 − 리워드 − 수수료",
+  salesReward: "459,000원",
+  fixedFee: "300,000원",
+  totalReward: "759,000원",
 } as const
