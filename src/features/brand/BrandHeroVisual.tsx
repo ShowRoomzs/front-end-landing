@@ -140,7 +140,7 @@ export function BrandHeroVisual() {
       <div className="absolute right-0 bottom-2 flex max-w-[290px] items-center gap-2.5 rounded-[14px] bg-ink px-3.5 py-3 text-white shadow-float-dark">
         <span className="h-7 w-7 flex-none rounded-full bg-[#E3DDD6]" />
         <span className="text-[12.5px] leading-[1.45]">
-          <b>뷰티_소연</b>님이 「진정 세럼 단독 공구」 계약서에 서명했습니다
+          <b>뷰티 소연</b>님이 「진정 세럼 단독 공구」 계약서에 서명했습니다
         </span>
         <span className="flex-none text-[11px] text-gray-5">방금</span>
       </div>
