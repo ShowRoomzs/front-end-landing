@@ -91,7 +91,7 @@ const BANNER_CTA =
   "flex min-h-[52px] items-center rounded-xl px-6 text-[16px] font-bold text-white max-pc:min-w-0 max-pc:flex-[1_1_0] max-pc:justify-center max-pc:px-2.5 max-pc:whitespace-nowrap"
 
 export function HomePage() {
-  usePageTitle("SHOWROOMZ 소개")
+  usePageTitle("쇼룸즈 | 인플루언서 공동구매 통합 운영 플랫폼")
 
   return (
     <>

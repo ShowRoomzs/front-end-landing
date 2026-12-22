@@ -45,7 +45,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function AccountDeletionPage() {
-  usePageTitle("SHOWROOMZ 계정 삭제 안내")
+  usePageTitle("계정 삭제 안내 | 쇼룸즈")
 
   return (
     <>

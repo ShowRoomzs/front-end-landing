@@ -50,7 +50,7 @@ const FAQ = [
 ].filter(item => decided(item.a))
 
 export function InfluencerPage() {
-  usePageTitle("SHOWROOMZ 인플루언서 신청")
+  usePageTitle("인플루언서 신청 | 쇼룸즈")
 
   return (
     <>

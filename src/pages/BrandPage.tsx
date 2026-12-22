@@ -52,7 +52,7 @@ const FAQ = [
 ].filter(item => decided(item.a))
 
 export function BrandPage() {
-  usePageTitle("SHOWROOMZ 브랜드 입점")
+  usePageTitle("브랜드 입점 | 쇼룸즈")
 
   return (
     <>

@@ -33,7 +33,7 @@ const TITLE: Record<TermsType, string> = {
 
 export function TermsPage({ type }: { type: TermsType }) {
   const title = TITLE[type]
-  usePageTitle(`SHOWROOMZ ${title}`)
+  usePageTitle(`${title} | 쇼룸즈`)
   const [state, setState] = useState<State>({ status: "loading" })
 
   useEffect(() => {
