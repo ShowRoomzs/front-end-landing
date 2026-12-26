@@ -30,7 +30,6 @@ export function Footer() {
               ["문의", B.email],
             ])}
           </p>
-          <p>{B.responsibilityNotice}</p>
         </div>
         <nav aria-label="약관" className="flex flex-wrap items-start gap-5">
           <Link to={ROUTES.privacy} className="font-bold text-ink underline">
