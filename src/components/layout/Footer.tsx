@@ -1,19 +1,15 @@
 import { Link } from "react-router-dom"
 import { ROUTES } from "@/config/links"
 import { BUSINESS as B } from "@/constants/business"
-import { decided, PLACEHOLDER as P } from "@/constants/placeholders"
 
-/** Joins the label-value pairs that are decided with " · ". */
+/** Joins label-value pairs with " · ". */
 function line(items: [label: string, value: string][]) {
-  return items
-    .filter(([, value]) => decided(value))
-    .map(([label, value]) => `${label} ${value}`)
-    .join(" · ")
+  return items.map(([label, value]) => `${label} ${value}`).join(" · ")
 }
 
 export function Footer() {
   return (
-    <footer className="border-t border-gray-2 bg-gray-0">
+    <footer className="border-t border-gray-2 bg-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-12 text-[14px] leading-[1.8] text-gray-7">
         <div className="flex flex-col gap-1">
           <p className="font-logo text-[20px] font-semibold text-ink">
@@ -34,10 +30,7 @@ export function Footer() {
               ["문의", B.email],
             ])}
           </p>
-          <p>
-            {B.responsibilityNotice}
-            {decided(P.legalNotice) && ` ${P.legalNotice}`}
-          </p>
+          <p>{B.responsibilityNotice}</p>
         </div>
         <nav aria-label="약관" className="flex flex-wrap items-start gap-5">
           <Link to={ROUTES.privacy} className="font-bold text-ink underline">

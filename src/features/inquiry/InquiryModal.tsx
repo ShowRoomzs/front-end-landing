@@ -11,15 +11,36 @@ import {
   SubmitBar,
 } from "@/features/lead/LeadModal"
 import {
-  EMPTY_INQUIRY,
+  initialInquiry,
   INQUIRY_MAIL,
+  INQUIRY_TYPE_LABEL,
   isEmailValid,
   isInquiryReady,
   isPhoneValid,
   sendInquiry,
   type InquiryFields,
   type InquiryPage,
+  type InquiryType,
 } from "@/features/inquiry/inquiry"
+
+/** 문의하시는 분에 따라 바뀌는 칸 이름 */
+const COPY = {
+  "": {
+    brand: "브랜드명 / 인플루언서 활동명",
+    placeholder: "예) 퓨어블리, 지유의 데일리 라이프",
+    partner: "브랜드/인플루언서",
+  },
+  brand: {
+    brand: "브랜드명",
+    placeholder: "예) 퓨어블리",
+    partner: "인플루언서",
+  },
+  influencer: {
+    brand: "인플루언서 활동명",
+    placeholder: "예) 지유의 데일리 라이프",
+    partner: "브랜드",
+  },
+}
 
 type Status = "form" | "sending" | "error" | "done"
 
@@ -34,12 +55,15 @@ export function InquiryModal({
   page: InquiryPage
   onClose: () => void
 }) {
-  const [fields, setFields] = useState<InquiryFields>(EMPTY_INQUIRY)
+  const [fields, setFields] = useState<InquiryFields>(() =>
+    initialInquiry(page)
+  )
   const [status, setStatus] = useState<Status>("form")
   const [emailError, setEmailError] = useState(false)
   const [phoneError, setPhoneError] = useState(false)
   const [sentTo, setSentTo] = useState("")
 
+  const copy = COPY[fields.type]
   const sending = status === "sending"
   const active = isInquiryReady(fields) && !sending
 
@@ -123,12 +147,46 @@ export function InquiryModal({
       ) : (
         <>
           <div className="flex min-h-0 flex-[1_1_auto] flex-col gap-[18px] overflow-y-auto px-6 pt-1 pb-2">
-            <LeadField id="inquiry-brand" label="브랜드명 / 인플루언서 활동명">
+            <LeadField id="inquiry-type" label="문의하시는 분">
+              <div className="relative">
+                <select
+                  id="inquiry-type"
+                  name="type"
+                  className={`${LEAD_INPUT} ${LEAD_INPUT_OK} h-12 cursor-pointer appearance-none pr-11 [&>option]:text-ink ${fields.type ? "" : "text-gray-5"}`}
+                  value={fields.type}
+                  onChange={e => update("type", e.target.value as InquiryType)}
+                >
+                  <option value="" disabled hidden>
+                    브랜드 / 인플루언서 선택
+                  </option>
+                  {Object.entries(INQUIRY_TYPE_LABEL).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3.5 right-3.5 text-gray-7"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+            </LeadField>
+            <LeadField id="inquiry-brand" label={copy.brand}>
               <input
                 id="inquiry-brand"
                 name="brand"
                 className={`${LEAD_INPUT} ${LEAD_INPUT_OK} h-12`}
-                placeholder="예) 퓨어블리, 지유의 데일리 라이프"
+                placeholder={copy.placeholder}
                 autoComplete="organization"
                 maxLength={100}
                 value={fields.brand}
@@ -199,7 +257,7 @@ export function InquiryModal({
               id="inquiry-partner"
               label={
                 <>
-                  공동구매를 진행할 브랜드/인플루언서{" "}
+                  공동구매를 진행할 {copy.partner}{" "}
                   <span className="font-medium text-gray-6">(선택)</span>
                 </>
               }
@@ -239,9 +297,9 @@ export function InquiryModal({
               details={
                 <>
                   <div>
-                    <b className="text-ink">수집 항목</b> 브랜드명 또는
-                    인플루언서 활동명, 이름, 이메일, 연락처, 문의 내용, 공동구매
-                    희망 대상(선택)
+                    <b className="text-ink">수집 항목</b> 문의자 구분, 브랜드명
+                    또는 인플루언서 활동명, 이름, 이메일, 연락처, 문의 내용,
+                    공동구매 희망 대상(선택)
                   </div>
                   <div>
                     <b className="text-ink">이용 목적</b> 문의 확인 및 답변

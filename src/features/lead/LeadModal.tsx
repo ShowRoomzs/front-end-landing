@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom"
 
-/** 문의하기 · 소개서 받기가 같이 쓰는 입력칸 모양 */
+/** 문의하기 창의 입력칸 모양 */
 export const LEAD_INPUT =
   "box-border w-full rounded-[10px] border bg-white px-3.5 text-[16px] text-ink outline-none placeholder:text-gray-5"
 export const LEAD_INPUT_OK = "border-gray-3 focus:border-ink"
@@ -17,7 +17,6 @@ export function LeadModal({
   titleId,
   title,
   description,
-  badge,
   widthClass,
   busy,
   onClose,
@@ -26,9 +25,7 @@ export function LeadModal({
   titleId: string
   title: string
   description: string
-  /** 제목 위 로즈 칩(소개서 받기) */
-  badge?: string
-  /** PC 모달 최대 폭 — 문의하기 520 · 소개서 480 */
+  /** PC 모달 최대 폭 */
   widthClass: string
   busy: boolean
   onClose: () => void
@@ -88,11 +85,6 @@ export function LeadModal({
       >
         <div className="flex flex-none items-start gap-3 px-6 pt-6 pb-4">
           <div className="min-w-0 flex-1">
-            {badge && (
-              <p className="mb-2 inline-block rounded-full bg-accent-soft px-2.5 py-1 text-[12px] font-bold text-accent-text">
-                {badge}
-              </p>
-            )}
             <h2
               id={titleId}
               className="text-[22px] font-bold tracking-[-0.4px]"
@@ -252,7 +244,9 @@ export function SubmitBar({
         aria-disabled={!active}
         onClick={onSubmit}
         className={`flex min-h-[54px] w-full items-center justify-center gap-2 rounded-xl text-[16px] font-bold ${
-          active || sending ? "bg-accent text-white" : "bg-gray-2 text-gray-5"
+          active || sending
+            ? "btn-primary bg-accent text-white"
+            : "bg-gray-2 text-gray-5"
         } ${active ? "cursor-pointer" : "cursor-default"}`}
       >
         {sending && (

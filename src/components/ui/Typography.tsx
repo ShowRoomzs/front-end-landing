@@ -1,37 +1,52 @@
 import type { ReactNode } from "react"
+import { Reveal } from "@/components/ui/Reveal"
 
-/** Pink pill above a hero headline. */
-export function HeroBadge({ children }: { children: ReactNode }) {
-  return (
-    <p className="self-start rounded-full bg-accent-soft px-3 py-1.5 text-[14px] font-bold text-accent-text">
-      {children}
-    </p>
-  )
+/** 분홍으로 강조하는 말 */
+export function Accent({ children }: { children: ReactNode }) {
+  return <span className="text-accent">{children}</span>
 }
 
-/** Small accent label above a section title. */
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-[15px] font-bold text-accent-text">{children}</p>
-}
-
-/** Section headline used across the pages (clamp 30–44px, black weight). */
-export function SectionTitle({
-  children,
-  className = "",
+/** 제목 아래 한 줄 설명이 붙는 섹션 머리 */
+export function SectionHead({
+  title,
+  lead,
 }: {
-  children: ReactNode
-  className?: string
+  title: ReactNode
+  lead: string
 }) {
   return (
-    <h2
-      className={`text-[clamp(30px,3.6vw,44px)] leading-[1.3] font-black tracking-[-0.03em] ${className}`}
-    >
-      {children}
-    </h2>
+    <div className="flex flex-col gap-3.5">
+      <SectionTitle>{title}</SectionTitle>
+      <SectionLead>{lead}</SectionLead>
+    </div>
   )
 }
 
-/** Line break that only applies in the mobile layout (≤720px). */
-export function MobileBreak() {
-  return <br className="pc:hidden" />
+export function SectionLead({ children }: { children: ReactNode }) {
+  return (
+    <Reveal
+      as="p"
+      className="text-[18px] leading-[1.6] text-gray-7 max-pc:text-[16px]"
+    >
+      {children}
+    </Reveal>
+  )
+}
+
+/** 섹션 제목 — 두 줄이고 뒷줄이 분홍이다. */
+export function SectionTitle({
+  children,
+  center = false,
+}: {
+  children: ReactNode
+  center?: boolean
+}) {
+  return (
+    <Reveal
+      as="h2"
+      className={`text-[clamp(30px,3.6vw,44px)] leading-[1.3] font-black tracking-[-0.03em] max-pc:text-[28px] ${center ? "text-center" : ""}`}
+    >
+      {children}
+    </Reveal>
+  )
 }

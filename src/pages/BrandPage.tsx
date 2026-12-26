@@ -1,153 +1,207 @@
-import { Container } from "@/components/layout/Container"
 import { Footer } from "@/components/layout/Footer"
-import { Header } from "@/components/layout/Header"
-import { InquiryButton } from "@/features/inquiry/InquiryButton"
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar"
-import { BenefitList } from "@/components/sections/BenefitList"
+import { ServiceHeader } from "@/components/layout/ServiceHeader"
+import { Comparison } from "@/components/sections/Comparison"
+import { BRAND_COMPARISON } from "@/components/sections/comparisonRows"
 import { Faq } from "@/components/sections/Faq"
-import { SignupCta } from "@/components/sections/SignupCta"
-import { Stepper } from "@/components/stepper/Stepper"
-import { CtaLink } from "@/components/ui/CtaLink"
-import { Eyebrow, HeroBadge, SectionTitle } from "@/components/ui/Typography"
+import { FeatureGrid, type Feature } from "@/components/sections/FeatureGrid"
+import { Hero } from "@/components/sections/Hero"
+import { PainPoints } from "@/components/sections/PainPoints"
+import { SignupButtons, SignupCta } from "@/components/sections/SignupCta"
+import { StepCards } from "@/components/sections/StepCards"
+import { Accent } from "@/components/ui/Typography"
 import { PARTNER_CENTER_LOGIN_URL } from "@/config/links"
-import { decided, PLACEHOLDER as P } from "@/constants/placeholders"
-import { BrandConsoleExample } from "@/features/brand/BrandConsoleExample"
-import { BrandHeroVisual } from "@/features/brand/BrandHeroVisual"
+import { BrandHeroPicture } from "@/features/brand/BrandHeroPicture"
 import { BRAND_STEPS } from "@/features/brand/brandSteps"
-import { DeckButton } from "@/features/deck/DeckButton"
 import { usePageTitle } from "@/hooks/usePageTitle"
 
-const CTA_LABEL = "브랜드 입점 신청하기"
+const CTA = { label: "브랜드 입점 신청하기", to: PARTNER_CENTER_LOGIN_URL }
+const BETA_FEE = "베타 기간 거래 수수료 0% (PG 결제 수수료 별도)"
 
-const BENEFITS = [
+const PAINS = [
   {
-    title: "공구 현황을 한눈에",
-    pcLead: "인플루언서에게 매번 묻지 않아도,",
-    desc: "공구별 진행 상태와 주문을 한 목록에서 봅니다.",
+    title: "인플루언서 섭외하느라 하루 종일 DM만 보내요",
+    desc: "공구가와 리워드율을 매번 처음부터 설명하고, 누가 수락했는지 따로 표에 정리해요.",
+    who: "브랜드 담당자",
   },
   {
-    title: "협의부터 계약까지 플랫폼 안에서",
-    desc: "대화방, 표준 계약서, 전자서명까지 한 곳에서 끝납니다.",
+    title: "조건 협의부터 계약서까지, 며칠이 걸려요",
+    desc: "공구가와 일정을 DM으로 몇 번씩 주고받고, 겨우 맞춘 조건을 계약서에 다시 옮겨 서명받아요.",
+    who: "브랜드 담당자",
   },
   {
-    title: "대행사 없이도 직접",
-    desc: "공구에 필요한 일이 파트너센터 안에서 이어져, 대행사 없이 브랜드가 직접 운영할 수 있습니다.",
+    title: "게시물 올렸는지, 언제 여는지 매번 물어봐요",
+    desc: "공구 날짜가 다가오면 인플루언서마다 DM으로 게시물과 오픈 준비를 하나씩 확인해요.",
+    who: "브랜드 담당자",
   },
   {
-    title: "공동구매별 성과 분석",
-    desc: "공구가 끝나면 공동구매 단위로 매출·전환율·게시물 성과·구매 소비자를 분석합니다.",
+    title: "공구 끝나고 정산하는 데만 며칠이 걸려요",
+    desc: "주문 내역에서 취소 · 반품을 일일이 빼고, 리워드와 원천징수까지 직접 계산해요.",
+    who: "브랜드 담당자",
+  },
+]
+
+const FEATURES: Feature[] = [
+  {
+    art: "proposal",
+    title: "제안서 제작 · 발송",
+    desc: "제안서 한 장을 링크 · QR · PDF로 여러 인플루언서에게 보냅니다.",
+  },
+  {
+    art: "thread",
+    title: "연결 · 소통 스레드",
+    desc: "수락한 인플루언서와 스레드에서 조건을 맞추고, 진행 소식은 자동으로 받습니다.",
+  },
+  {
+    art: "contract",
+    title: "표준 계약 · 전자서명",
+    desc: "제안 조건이 채워진 표준 계약서에 메일 · 문자 링크로 서명합니다.",
+  },
+  {
+    art: "open",
+    title: "공구 오픈 · 진행 관리",
+    desc: "물량 확보, 게시물, 오픈 승인이 끝나면 시작 일시에 자동으로 열립니다.",
+  },
+  {
+    art: "orders",
+    title: "주문 · 배송 · 문의 관리",
+    desc: "새 주문, 송장, 취소, 문의를 단계별로 모아 처리합니다.",
+  },
+  {
+    art: "claims",
+    title: "반품 · 교환 관리",
+    desc: "회수부터 입고, 검수, 재발송까지 단계별로 처리합니다.",
+  },
+  {
+    art: "settlement",
+    title: "정산 · 증빙",
+    desc: "계약대로 계산되고, 확정 뒤 3영업일 이내에 지급됩니다.",
+  },
+  {
+    art: "report",
+    title: "성과 분석 · 보고서",
+    desc: "전환율, 재구매율, 원가 뒤 남는 금액까지 보고 PDF로 받습니다.",
   },
 ]
 
 const FAQ = [
   {
-    q: "입점 비용과 수수료는 어떻게 되나요?",
-    a: `베타 기간에는 거래 수수료 0%입니다(PG 결제 수수료 별도). ${P.feePolicy}입니다.`,
+    q: "이용 수수료와 정산 방식은 어떻게 되나요?",
+    a: "베타 기간에는 거래 수수료가 0%입니다(PG 결제 수수료 별도). 정산 금액은 3영업일 확인 기간을 거쳐 확정되고, 확정 뒤 3영업일 이내에 지급됩니다. 정식 출시 뒤 수수료는 미리 공지해 드립니다.",
   },
   {
-    q: "어떤 브랜드가 입점할 수 있나요?",
-    a: `현재는 뷰티 카테고리 브랜드를 대상으로 운영합니다. ${P.brandReviewCriteria}`,
+    q: "함께할 인플루언서는 어떻게 찾나요?",
+    a: "쇼룸즈에 입점한 인플루언서는 쇼룸명이나 @아이디로 찾아 제안서와 함께 연결 요청을 보냅니다. 아직 가입하지 않은 인플루언서에게는 전용 초대 링크나 QR이 담긴 PDF로 제안서를 보낼 수 있습니다.",
   },
-  { q: "함께할 인플루언서는 어떻게 구하나요?", a: P.brandMatching },
-].filter(item => decided(item.a))
+  {
+    q: "계약서는 직접 만들어야 하나요?",
+    a: "아닙니다. 수락된 제안서의 상품, 공구가, 리워드율, 기간이 표준 계약서에 미리 채워집니다. 운영팀이 검토하면 양측이 메일 · 문자로 받은 링크에서 전자서명합니다.",
+  },
+  {
+    q: "소비자 배송 · 반품 문의는 누가 받나요?",
+    a: "소비자 문의는 쇼룸즈가 받아 처리합니다. 브랜드는 파트너센터에서 주문 확인, 송장 등록, 반품 검수만 하면 됩니다.",
+  },
+]
 
 export function BrandPage() {
   usePageTitle("브랜드 입점 | 쇼룸즈")
 
   return (
     <>
-      <Header>
-        <div className="flex items-center gap-2 max-pc:gap-1.5">
-          <InquiryButton page="brand" />
-          <CtaLink
-            to={PARTNER_CENTER_LOGIN_URL}
-            className="flex min-h-11 items-center rounded-[10px] bg-accent px-[18px] text-[15px] font-bold whitespace-nowrap text-white max-pc:min-h-10 max-pc:px-3.5 max-pc:text-[14px]"
-          >
-            입점 신청
-          </CtaLink>
-        </div>
-      </Header>
+      <ServiceHeader page="brand" cta={{ ...CTA, label: "입점 신청" }} />
 
       <main>
-        <Container
-          as="section"
-          className="flex flex-wrap items-center gap-14 pt-24 pb-20"
-        >
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-            <HeroBadge>뷰티 브랜드 전용 · 파트너센터</HeroBadge>
-            <h1 className="text-[clamp(36px,4.8vw,62px)] leading-[1.22] font-black tracking-[-0.035em]">
+        <Hero
+          title={
+            <>
               인플루언서 공동구매,
               <br />
-              <span className="max-pc:hidden">운영은 </span>쇼룸즈에서 한 번에
-            </h1>
-            <p className="max-w-[540px] text-[19px] leading-[1.65] text-gray-7">
-              인플루언서 제안부터 계약, 판매, 정산, 성과 분석까지. 대행사 없이도
-              파트너센터 하나로 공동구매를 운영하세요.
-            </p>
-            <div className="flex flex-col gap-2.5 pt-2 max-pc:items-center max-pc:text-center">
-              <CtaLink
-                to={PARTNER_CENTER_LOGIN_URL}
-                className="flex min-h-[58px] max-w-[320px] items-center justify-center rounded-xl bg-accent text-[18px] font-bold text-white max-pc:w-full"
-              >
-                {CTA_LABEL}
-              </CtaLink>
-              <DeckButton page="brand" audience="brand" variant="outline" />
-              <p className="text-[14px] text-muted">
-                베타 기간 거래 수수료 0% (PG 결제 수수료 별도)
-              </p>
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_400px] justify-center">
-            <BrandHeroVisual />
-          </div>
-        </Container>
+              <Accent>파트너센터 하나로</Accent>
+            </>
+          }
+          lead="제안서 한 장으로 인플루언서를 만나고, 계약 · 주문 · 정산 · 성과까지 브랜드가 직접 운영합니다."
+          actions={
+            <SignupButtons
+              page="brand"
+              cta={CTA}
+              className="pt-2 max-pc:pt-1"
+            />
+          }
+          note={BETA_FEE}
+          padding="py-24 max-pc:py-12"
+          picture={<BrandHeroPicture />}
+          caption="파트너센터 화면 예시"
+        />
 
-        <section className="bg-gray-0">
-          <Container className="flex flex-col gap-12 py-24">
-            <div className="flex max-w-[720px] flex-col gap-3">
-              <Eyebrow>파트너센터</Eyebrow>
-              <SectionTitle>
-                <span className="max-pc:hidden">여러 </span>인플루언서와의
-                공동구매,
-                <br />한 화면에서 운영하세요
-              </SectionTitle>
-            </div>
-            <div className="flex flex-wrap items-center gap-12">
-              <BenefitList items={BENEFITS} />
-              <BrandConsoleExample />
-            </div>
-          </Container>
-        </section>
+        <PainPoints
+          title={
+            <>
+              공동구매 운영,
+              <br />
+              <Accent>혹시 이렇게 하고 계신가요?</Accent>
+            </>
+          }
+          items={PAINS}
+          closing={
+            <>
+              흩어져 있던 이 일들을, <br className="pc:hidden" />
+              <Accent>파트너센터 하나로</Accent>&nbsp;정리했습니다.
+            </>
+          }
+        />
 
-        <Container as="section" className="flex flex-col gap-12 py-24">
-          <SectionTitle>입점부터 첫 공구까지</SectionTitle>
-          <Stepper ariaLabel="입점 단계" steps={BRAND_STEPS} />
-        </Container>
+        <Comparison
+          title={
+            <>
+              파트너센터에서는
+              <br />
+              <Accent>이렇게 바뀝니다</Accent>
+            </>
+          }
+          groups={[BRAND_COMPARISON]}
+        />
 
-        <Faq title="브랜드 FAQ" items={FAQ} size="small" />
+        <FeatureGrid
+          title={
+            <>
+              공구 한 건에 필요한 일을
+              <br />
+              <Accent>파트너센터 한 곳에</Accent>
+            </>
+          }
+          items={FEATURES}
+        />
+
+        <StepCards
+          title={
+            <>
+              입점부터 첫 공구까지,
+              <br />
+              <Accent>다섯 단계면 됩니다</Accent>
+            </>
+          }
+          lead="가입하면 파트너센터 홈의 첫 공구 가이드가 지금 할 일을 순서대로 알려 줍니다."
+          steps={BRAND_STEPS}
+        />
 
         <SignupCta
           title={
             <>
-              공동구매는
+              첫 공구,
               <br />
-              쇼룸즈에서 운영하세요
+              <Accent>파트너센터에서 시작하세요</Accent>
             </>
           }
-          lead={`베타 기간 거래 수수료 0% (PG 결제 수수료 별도)${decided(P.brandBetaPeriod) ? ` · ${P.brandBetaPeriod}` : ""}`}
-          cta={{ label: CTA_LABEL, to: PARTNER_CENTER_LOGIN_URL }}
-          secondary={
-            <DeckButton page="brand" audience="brand" variant="outline-dark" />
-          }
+          lead={BETA_FEE}
+          page="brand"
+          cta={CTA}
         />
+
+        <Faq items={FAQ} />
       </main>
 
       <Footer />
-      <MobileCtaBar
-        ctas={[
-          { label: CTA_LABEL, to: PARTNER_CENTER_LOGIN_URL, tone: "accent" },
-        ]}
-      />
+      <MobileCtaBar ctas={[CTA]} />
     </>
   )
 }

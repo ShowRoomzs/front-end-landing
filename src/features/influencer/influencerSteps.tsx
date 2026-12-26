@@ -1,47 +1,68 @@
-// /influencer 「시작은 이렇게」 stepper: step copy (example cards live in InfluencerStepExamples).
-import type { StepperStep } from "@/components/stepper/Stepper"
-import {
-  ShowroomSetupExample,
-  ProposalExample,
-  ContractOpenExample,
-  RewardExample,
-  ResultExample,
-} from "./InfluencerStepExamples"
+import { IMAGES } from "@/assets/images"
+import { Done, Pill, Row, Tile } from "@/components/art/parts"
+import { FormArt, OpenArt } from "@/components/art/StepArt"
+import type { StepCard } from "@/components/sections/StepCards"
 
-export const INFLUENCER_STEPS: StepperStep[] = [
+/** 신청부터 첫 공구까지 */
+export const INFLUENCER_STEPS: StepCard[] = [
   {
-    title: "신청 · 쇼룸 개설",
-    desc: "가입하고 내 쇼룸을 꾸밉니다.",
-    detail:
-      "가입 후 인스타그램 계정을 연결하고, 쇼룸 이름과 소개를 정하면 나만의 쇼룸이 열립니다.",
-    example: <ShowroomSetupExample />,
+    title: "스튜디오 신청",
+    desc: "본인 확인과 SNS 채널로 신청하면 3영업일 이내에 결과를 안내합니다.",
+    art: (
+      <Tile>
+        <FormArt label="SNS 채널" value="@daily_jiyoo" button="신청하기" />
+      </Tile>
+    ),
   },
   {
-    title: "제안 · 협의",
-    desc: "브랜드 제안을 확인하고 조건을 협의합니다.",
-    detail:
-      "브랜드가 보낸 공구 제안에서 기간·공구가·내 수익 조건을 확인하고, 대화방에서 조건을 맞춥니다.",
-    example: <ProposalExample />,
+    title: "쇼룸 만들기",
+    desc: "쇼룸명과 정산 계좌를 넣고, 프로필과 첫 게시물로 쇼룸을 채웁니다.",
+    art: (
+      <Tile row className="gap-2.5 p-3">
+        <img
+          src={IMAGES.avatarJiyoo}
+          alt=""
+          className="block size-10 flex-none rounded-full object-cover"
+        />
+        <div className="flex min-w-0 flex-col gap-[3px]">
+          <b className="truncate text-ink">지유의 데일리 라이프</b>
+          <span className="text-gray-6">@daily_jiyoo</span>
+        </div>
+      </Tile>
+    ),
   },
   {
-    title: "계약 · 공구 오픈",
-    desc: "전자서명하면 쇼룸에 공구가 세팅됩니다.",
-    detail:
-      "협의한 조건으로 만들어진 표준 계약서에 전자서명하면, 계약 내용대로 내 쇼룸에 공구가 세팅됩니다.",
-    example: <ContractOpenExample />,
+    title: "제안 수락",
+    desc: "브랜드가 보낸 제안서를 읽고, 마음에 드는 제안만 수락합니다.",
+    art: (
+      <Tile>
+        <b className="text-ink">퓨어블리의 제안</b>
+        <Row label="리워드율" value="15%" tone="rose" />
+        <div className="flex gap-1.5 pt-0.5">
+          <Pill tone="gray">거절</Pill>
+          <Pill tone="fill">수락</Pill>
+        </div>
+      </Tile>
+    ),
   },
   {
-    title: "판매 · 정산",
-    desc: "공구가 끝나면 계약대로 리워드가 정산됩니다.",
-    detail:
-      "공구가 끝나면 계약 조건대로 판매 리워드가 정산되고, 고정 지급비와 합친 총 리워드를 쇼룸 스튜디오에서 확인합니다.",
-    example: <RewardExample />,
+    title: "계약 서명",
+    desc: "리워드와 조건을 확인하고 링크에서 전자서명합니다.",
+    art: (
+      <Tile className="gap-[7px] px-3 py-2.5">
+        <b className="text-ink">표준 계약서</b>
+        <Done>내 서명</Done>
+        <Done>브랜드 서명</Done>
+      </Tile>
+    ),
   },
   {
-    title: "성과 관리",
-    desc: "내 공구가 얼마나 팔렸고 누가 샀는지 확인합니다.",
-    detail:
-      "정산이 끝난 공구마다 내 리워드와 구매전환율, 팔로워 증감, 공구 게시물 성과를 확인하고, 다시 함께하고 싶은 브랜드에 재협업을 제안합니다.",
-    example: <ResultExample />,
+    title: "게시물 · 공구 오픈",
+    desc: "공구 게시물이 승인되면 시작 일시에 내 쇼룸에서 판매가 열립니다.",
+    art: (
+      <Tile>
+        <OpenArt done={<Done>게시물 승인</Done>} />
+      </Tile>
+    ),
   },
 ]

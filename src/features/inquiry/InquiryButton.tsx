@@ -1,13 +1,23 @@
 import { useState } from "react"
+import { HEADER, LARGE, OUTLINE } from "@/components/ui/buttons"
 import { InquiryModal } from "@/features/inquiry/InquiryModal"
 import type { InquiryPage } from "@/features/inquiry/inquiry"
 
-/** 헤더 우측 [문의하기] 아웃라인 버튼 + 모달. 모바일 헤더에서는 한 단계 작게 줄어든다. */
+const SIZE = {
+  /** 헤더 오른쪽 — 메뉴가 셋인 소개 페이지는 모바일 글자가 한 단계 작다 */
+  header: `${HEADER} px-4 font-semibold max-pc:px-3`,
+  /** 첫 화면 · 신청 안내에서 신청 버튼 옆 */
+  large: LARGE,
+}
+
+/** [문의하기] 흰 버튼 + 문의 창 */
 export function InquiryButton({
   page,
+  size = "header",
   className = "",
 }: {
   page: InquiryPage
+  size?: keyof typeof SIZE
   className?: string
 }) {
   const [open, setOpen] = useState(false)
@@ -17,7 +27,7 @@ export function InquiryButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`min-h-11 cursor-pointer rounded-[10px] border border-gray-3 bg-white px-4 text-[15px] font-semibold whitespace-nowrap text-ink max-pc:min-h-10 max-pc:px-3 max-pc:text-[14px] ${className}`}
+        className={`${OUTLINE} ${SIZE[size]} ${className}`}
       >
         문의하기
       </button>

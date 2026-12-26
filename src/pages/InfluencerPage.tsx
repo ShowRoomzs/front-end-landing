@@ -1,190 +1,223 @@
-import { Container } from "@/components/layout/Container"
 import { Footer } from "@/components/layout/Footer"
-import { Header } from "@/components/layout/Header"
-import { InquiryButton } from "@/features/inquiry/InquiryButton"
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar"
-import { PhoneDuo, PhoneSingle } from "@/components/phone/PhoneMockups"
-import { BenefitList } from "@/components/sections/BenefitList"
+import { ServiceHeader } from "@/components/layout/ServiceHeader"
+import { Comparison } from "@/components/sections/Comparison"
+import { INFLUENCER_COMPARISON } from "@/components/sections/comparisonRows"
 import { Faq } from "@/components/sections/Faq"
-import { SignupCta } from "@/components/sections/SignupCta"
-import { Stepper } from "@/components/stepper/Stepper"
-import { CtaLink } from "@/components/ui/CtaLink"
-import {
-  Eyebrow,
-  HeroBadge,
-  MobileBreak,
-  SectionTitle,
-} from "@/components/ui/Typography"
+import { FeatureGrid, type Feature } from "@/components/sections/FeatureGrid"
+import { Hero, ShowroomPhones } from "@/components/sections/Hero"
+import { PainPoints } from "@/components/sections/PainPoints"
+import { ShowroomIntro } from "@/components/sections/ShowroomIntro"
+import { SignupButtons, SignupCta } from "@/components/sections/SignupCta"
+import { StepCards } from "@/components/sections/StepCards"
+import { Accent } from "@/components/ui/Typography"
 import { STUDIO_LOGIN_URL } from "@/config/links"
-import { decided, PLACEHOLDER as P } from "@/constants/placeholders"
-import { StudioConsoleExample } from "@/features/influencer/StudioConsoleExample"
 import { INFLUENCER_STEPS } from "@/features/influencer/influencerSteps"
-import { DeckButton } from "@/features/deck/DeckButton"
 import { usePageTitle } from "@/hooks/usePageTitle"
 
-const CTA_LABEL = "인플루언서 신청하기"
+const CTA = { label: "인플루언서 신청하기", to: STUDIO_LOGIN_URL }
 
-const BENEFITS = [
+const PAINS = [
   {
-    title: "제안부터 협의까지 한 곳에서",
-    desc: "브랜드 제안을 받고, DM 대신 대화방에서 조건을 맞춥니다.",
+    title: "공구 제안이 DM에 묻혀서 놓칠 때가 많아요",
+    desc: "여러 브랜드 제안이 대화방 곳곳에 섞여서, 조건을 비교하기도 전에 답할 때를 놓쳐요.",
+    who: "인플루언서",
   },
   {
-    title: "계약서, 혼자 검토하지 않아도",
-    desc: "협의한 조건으로 표준 계약서가 만들어지고, 전자서명으로 체결합니다.",
+    title: "브랜드마다 계약서가 달라서 볼 때마다 불안해요",
+    desc: "어떤 조항을 봐야 하는지 몰라서, 맞는지 확신이 없는 채로 서명할 때가 있어요.",
+    who: "인플루언서",
   },
   {
-    title: "배송·반품 문의는 운영팀이",
-    desc: "상품 문의는 브랜드가, 주문·배송·반품 문의는 운영팀이 맡아 혼자 감당하던 문의 부담이 줄어듭니다.",
+    title: "팔로워 배송 · 반품 문의가 전부 제 DM으로 와요",
+    desc: "결제는 외부몰에서 했는데, 언제 오느냐, 어떻게 반품하느냐는 질문은 제 계정으로 와요.",
+    who: "인플루언서",
   },
   {
-    title: "리워드와 성과를 한눈에",
-    desc: "공구별 리워드와 판매 성과를 쇼룸 스튜디오에서 바로 확인합니다.",
+    title: "외부몰 링크로 팔다 보니 제 기록이 안 남아요",
+    desc: "몇 명이 보고 몇 명이 샀는지 브랜드가 알려 줘야만 알 수 있어서, 다음 공구도 감으로 골라요.",
+    who: "인플루언서",
+  },
+]
+
+const FEATURES: Feature[] = [
+  {
+    art: "review",
+    title: "제안 확인 · 수락",
+    desc: "같은 양식의 제안서로 조건을 보고, 수락이나 거절을 정합니다.",
+  },
+  {
+    art: "thread",
+    title: "연결 · 소통 스레드",
+    desc: "DM 대신 스레드에서 조건을 맞추고, 진행 소식은 자동으로 받습니다.",
+  },
+  {
+    art: "contract",
+    title: "표준 계약 · 전자서명",
+    desc: "리워드와 콘텐츠 조건을 확인하고, 메일 · 문자 링크로 서명합니다.",
+  },
+  {
+    art: "sell",
+    title: "쇼룸 판매 · 게시물",
+    desc: "게시물이 승인되면 내 쇼룸에 공구가 열리고, 앱 안에서 결제됩니다.",
+  },
+  {
+    art: "live",
+    title: "판매 현황 · 예상 리워드",
+    mobileTitle: "판매 · 예상 리워드",
+    desc: "공구 중에도 판매 금액과 주문, 예상 리워드를 바로 확인합니다.",
+  },
+  {
+    art: "followers",
+    title: "쇼룸 · 팔로워 분석",
+    desc: "팔로워가 누구인지, 언제 많이 오는지 보고 게시물을 올립니다.",
+  },
+  {
+    art: "settlement",
+    title: "정산 · 증빙",
+    desc: "원천징수까지 계산된 금액을 확인하고, 확정 뒤 3영업일 이내에 받습니다.",
+  },
+  {
+    art: "report",
+    title: "성과 분석 · 보고서",
+    desc: "구매 소비자의 연령대, 재구매, 게시물 반응을 PDF 보고서로 받습니다.",
   },
 ]
 
 const FAQ = [
-  { q: "팔로워가 많지 않아도 신청할 수 있나요?", a: P.influencerEligibility },
-  { q: "정산은 언제, 어떻게 받나요?", a: P.influencerSettlement },
-  { q: "사업자가 없어도 참여할 수 있나요?", a: P.influencerTax },
-].filter(item => decided(item.a))
+  {
+    q: "신청 조건이 있나요?",
+    a: "만 19세 이상이고, 본인 확인을 마치고, 운영 중인 SNS 채널이 있으면 신청할 수 있습니다. 심사 결과는 3영업일 이내에 이메일로 안내드립니다.",
+  },
+  {
+    q: "수수료를 내야 하나요?",
+    a: "아닙니다. 플랫폼 수수료와 결제 수수료는 리워드에서 빠지지 않습니다. 리워드는 계약서에 적힌 리워드율대로 계산됩니다.",
+  },
+  {
+    q: "리워드는 언제, 어떻게 받나요?",
+    a: "공구가 끝나고 배송 · 반품까지 정리되면 정산이 만들어집니다. 3영업일 동안 금액을 확인하고, 확정 뒤 3영업일 이내에 등록한 계좌로 입금됩니다. 계약에 고정 지급비가 있다면 그 금액은 브랜드가 직접 지급합니다.",
+  },
+  {
+    q: "사업자가 없어도 할 수 있나요?",
+    a: "네. 사업자가 없으면 3.3%를 원천징수한 금액을 받고, 원천징수영수증을 내려받을 수 있습니다. 개인사업자는 원천징수 없이 받고, 과세유형에 따라 세금계산서나 현금영수증을 올립니다.",
+  },
+  {
+    q: "제가 먼저 브랜드에 제안할 수 있나요?",
+    a: "지금은 브랜드가 먼저 연결을 요청하는 방식입니다. 쇼룸을 채워 두고 쇼룸 주소를 SNS 프로필에 걸어 두면, 브랜드가 쇼룸을 보고 제안을 보낼 수 있습니다.",
+  },
+]
 
 export function InfluencerPage() {
   usePageTitle("인플루언서 신청 | 쇼룸즈")
 
   return (
     <>
-      <Header>
-        <div className="flex items-center gap-2 max-pc:gap-1.5">
-          <InquiryButton page="influencer" />
-          <CtaLink
-            to={STUDIO_LOGIN_URL}
-            className="flex min-h-11 items-center rounded-[10px] bg-accent px-[18px] text-[15px] font-bold whitespace-nowrap text-white max-pc:min-h-10 max-pc:px-3.5 max-pc:text-[14px]"
-          >
-            신청하기
-          </CtaLink>
-        </div>
-      </Header>
+      <ServiceHeader page="influencer" cta={{ ...CTA, label: "신청하기" }} />
 
       <main>
-        <Container
-          as="section"
-          className="flex flex-wrap items-center gap-14 pt-24 pb-20"
-        >
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-            <HeroBadge>뷰티 인플루언서 · 쇼룸 스튜디오</HeroBadge>
-            <h1 className="text-[clamp(36px,4.8vw,62px)] leading-[1.22] font-black tracking-[-0.035em]">
-              나만의 쇼룸에서
+        <Hero
+          title={
+            <>
+              팔로워와 공동구매,
               <br />
-              팔로워와 공동구매
-            </h1>
-            <p className="max-w-[540px] text-[19px] leading-[1.65] text-gray-7">
-              소속사 없이도 표준 계약과 전자서명으로 안전하게. 배송·환불 문의는
-              운영팀이 대신 응대하니, 콘텐츠와 판매에만 집중하세요.
-            </p>
-            <div className="flex flex-col gap-2.5 pt-2 max-pc:items-center max-pc:text-center">
-              <CtaLink
-                to={STUDIO_LOGIN_URL}
-                className="flex min-h-[58px] max-w-[320px] items-center justify-center rounded-xl bg-accent text-[18px] font-bold text-white max-pc:w-full"
-              >
-                {CTA_LABEL}
-              </CtaLink>
-              <DeckButton
-                page="influencer"
-                audience="influencer"
-                variant="outline"
-              />
-              {decided(P.influencerTarget) && (
-                <p className="text-[14px] text-muted">{P.influencerTarget}</p>
-              )}
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_600px] justify-center">
-            <figure className="flex max-w-full flex-col items-center gap-3">
-              <div className="h-[780px] w-[600px] max-pc:[zoom:0.55]">
-                <PhoneDuo />
-              </div>
-              <figcaption className="text-[13px] text-gray-6">
-                쇼룸 화면 예시
-              </figcaption>
-            </figure>
-          </div>
-        </Container>
+              <Accent>내 쇼룸 하나로</Accent>
+            </>
+          }
+          lead="브랜드 제안을 받아 내 쇼룸에서 바로 판매하고, 계약과 리워드는 쇼룸 스튜디오에서 확인합니다."
+          actions={
+            <SignupButtons
+              page="influencer"
+              cta={CTA}
+              className="pt-2 max-pc:pt-1"
+            />
+          }
+          note="플랫폼 · 결제 수수료는 리워드에서 빠지지 않습니다"
+          picture={<ShowroomPhones />}
+          caption="쇼룸 화면 예시"
+        />
 
-        <section className="bg-gray-0">
-          <Container className="flex flex-col gap-12 py-24">
-            <div className="flex max-w-[720px] flex-col gap-3">
-              <Eyebrow>쇼룸 스튜디오</Eyebrow>
-              <SectionTitle>
-                공동구매, <MobileBreak />
-                혼자 감당하지 마세요
-              </SectionTitle>
-            </div>
-            <div className="flex flex-wrap items-center gap-12">
-              <BenefitList items={BENEFITS} />
-              <StudioConsoleExample />
-            </div>
-          </Container>
-        </section>
-
-        <Container
-          as="section"
-          className="flex flex-wrap items-center gap-14 py-24"
-        >
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-            <Eyebrow>쇼룸</Eyebrow>
-            <SectionTitle>
-              SNS처럼 운영하는
+        <PainPoints
+          title={
+            <>
+              공동구매 하면서,
               <br />
-              나만의 페이지
-            </SectionTitle>
-            <p className="text-[17px] leading-[1.7] text-gray-7">
-              내 콘텐츠를 본 팔로워가 그 자리에서 바로 삽니다. 링크를 타고
-              외부몰로 넘어갈 필요 없이, 쇼룸 안에서 콘텐츠, 상품 확인부터
-              결제까지 끝나요. 나를 팔로우한 팔로워에게는 새 공구 소식이
-              알림으로 갑니다.
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_420px] justify-center">
-            <div className="h-[760px] w-[420px] max-pc:[zoom:0.75]">
-              <PhoneSingle />
-            </div>
-          </div>
-        </Container>
+              <Accent>혹시 이런 적 있으신가요?</Accent>
+            </>
+          }
+          items={PAINS}
+          closing={
+            <>
+              혼자 챙기던 이 일들을, <br className="pc:hidden" />
+              <Accent>쇼룸 스튜디오 하나로</Accent>&nbsp;정리했습니다.
+            </>
+          }
+        />
 
-        <Container as="section" className="flex flex-col gap-12 pb-24">
-          <SectionTitle>시작은 이렇게</SectionTitle>
-          <Stepper ariaLabel="시작 단계" steps={INFLUENCER_STEPS} />
-        </Container>
+        <Comparison
+          title={
+            <>
+              쇼룸 스튜디오에서는
+              <br />
+              <Accent>이렇게 바뀝니다</Accent>
+            </>
+          }
+          groups={[INFLUENCER_COMPARISON]}
+        />
 
-        <Faq title="인플루언서 FAQ" items={FAQ} size="small" />
+        <ShowroomIntro
+          title={
+            <>
+              외부몰로 보내지 않는,
+              <br />
+              <Accent>나만의 쇼룸</Accent>
+            </>
+          }
+          desc="쇼룸은 쇼룸즈 앱 안에 있는 내 페이지입니다. 쇼룸 하나로 여러 브랜드의 공구를 열고, 평소 게시물도 올립니다. 쇼룸을 채워 두면 브랜드가 보고 연결을 요청합니다."
+          howTitle="팔로워는 내 쇼룸에서 이렇게 삽니다"
+          dmOwner="내"
+        />
+
+        <FeatureGrid
+          title={
+            <>
+              콘텐츠에만 집중하도록
+              <br />
+              <Accent>나머지는 쇼룸 스튜디오에서</Accent>
+            </>
+          }
+          items={FEATURES}
+        />
+
+        <StepCards
+          title={
+            <>
+              신청부터 첫 공구까지,
+              <br />
+              <Accent>다섯 단계면 됩니다</Accent>
+            </>
+          }
+          lead="브랜드에게 제안 링크나 QR을 받았다면, 제안을 먼저 확인하고 신청할 수도 있습니다."
+          steps={INFLUENCER_STEPS}
+        />
 
         <SignupCta
           title={
             <>
-              공동구매는
+              첫 공구,
               <br />
-              쇼룸에서 시작하세요
+              <Accent>내 쇼룸에서 시작하세요</Accent>
             </>
           }
-          lead={
-            decided(P.influencerBetaLine) ? P.influencerBetaLine : undefined
-          }
-          cta={{ label: CTA_LABEL, to: STUDIO_LOGIN_URL }}
-          secondary={
-            <DeckButton
-              page="influencer"
-              audience="influencer"
-              variant="outline-dark"
-            />
-          }
+          lead="만 19세 이상, 운영 중인 SNS 채널이 있다면 신청할 수 있습니다."
+          page="influencer"
+          cta={CTA}
         />
+
+        <Faq items={FAQ} />
       </main>
 
       <Footer />
-      <MobileCtaBar
-        ctas={[{ label: CTA_LABEL, to: STUDIO_LOGIN_URL, tone: "accent" }]}
-      />
+      <MobileCtaBar ctas={[CTA]} />
     </>
   )
 }

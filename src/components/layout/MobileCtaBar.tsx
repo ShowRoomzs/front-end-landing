@@ -1,12 +1,15 @@
 import { CtaLink } from "@/components/ui/CtaLink"
-
-export type MobileCta = { label: string; to: string; tone: "accent" | "ink" }
+import { PRIMARY } from "@/components/ui/buttons"
 
 /**
  * Bottom-fixed CTA bar shown only in the mobile layout (≤720px), plus the
  * spacer that keeps the footer from hiding underneath it.
  */
-export function MobileCtaBar({ ctas }: { ctas: MobileCta[] }) {
+export function MobileCtaBar({
+  ctas,
+}: {
+  ctas: { label: string; to: string }[]
+}) {
   return (
     <>
       <div className="hidden h-[84px] max-pc:block" />
@@ -15,9 +18,7 @@ export function MobileCtaBar({ ctas }: { ctas: MobileCta[] }) {
           <CtaLink
             key={cta.label}
             to={cta.to}
-            className={`flex min-h-[50px] min-w-0 flex-[1_1_0] items-center justify-center rounded-xl font-bold text-white ${
-              cta.tone === "accent" ? "bg-accent" : "bg-ink"
-            } ${ctas.length > 1 ? "text-[15px]" : "text-[16px]"}`}
+            className={`${PRIMARY} min-h-[50px] min-w-0 flex-[1_1_0] rounded-xl ${ctas.length > 1 ? "text-[15px] max-[359px]:text-[13px]" : "text-[16px]"}`}
           >
             {cta.label}
           </CtaLink>

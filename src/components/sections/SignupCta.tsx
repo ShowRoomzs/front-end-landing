@@ -1,40 +1,54 @@
 import type { ReactNode } from "react"
-import { Container } from "@/components/layout/Container"
+import { Section } from "@/components/layout/Section"
 import { CtaLink } from "@/components/ui/CtaLink"
+import { LARGE, PRIMARY } from "@/components/ui/buttons"
+import { SectionLead, SectionTitle } from "@/components/ui/Typography"
+import { InquiryButton } from "@/features/inquiry/InquiryButton"
+import type { InquiryPage } from "@/features/inquiry/inquiry"
 
-/** Dark closing CTA of the brand/influencer pages (anchor target #signup). */
+/** 신청 버튼 + 문의하기 — 첫 화면과 신청 안내가 같이 쓴다 */
+export function SignupButtons({
+  page,
+  cta,
+  className = "",
+}: {
+  page: InquiryPage
+  cta: { label: string; to: string }
+  className?: string
+}) {
+  return (
+    <div
+      className={`flex flex-wrap gap-3 max-pc:w-full max-pc:flex-nowrap max-pc:gap-2 ${className}`}
+    >
+      <CtaLink to={cta.to} className={`${PRIMARY} ${LARGE}`}>
+        {cta.label}
+      </CtaLink>
+      <InquiryButton page={page} size="large" />
+    </div>
+  )
+}
+
+/** 신청 안내 — 연분홍 바탕 가운데 정렬 */
 export function SignupCta({
   title,
   lead,
+  page,
   cta,
-  secondary,
 }: {
   title: ReactNode
-  lead?: string
+  lead: string
+  page: InquiryPage
   cta: { label: string; to: string }
-  /** 신청 버튼 아래 보조 버튼(소개서 받기) */
-  secondary?: ReactNode
 }) {
   return (
-    <section id="signup" className="bg-ink text-white">
-      <Container
-        narrow
-        className="flex flex-col items-center gap-6 py-24 text-center"
-      >
-        <h2 className="text-[clamp(30px,3.8vw,46px)] leading-[1.3] font-black tracking-[-0.03em]">
-          {title}
-        </h2>
-        {lead && (
-          <p className="text-[17px] leading-[1.7] text-gray-4">{lead}</p>
-        )}
-        <CtaLink
-          to={cta.to}
-          className="flex min-h-[58px] w-full max-w-[360px] items-center justify-center rounded-xl bg-accent text-[18px] font-bold text-white"
-        >
-          {cta.label}
-        </CtaLink>
-        {secondary}
-      </Container>
-    </section>
+    <Section id="signup" rose className="items-center gap-5 text-center">
+      <SectionTitle center>{title}</SectionTitle>
+      <SectionLead>{lead}</SectionLead>
+      <SignupButtons
+        page={page}
+        cta={cta}
+        className="justify-center pt-3 max-pc:pt-2"
+      />
+    </Section>
   )
 }

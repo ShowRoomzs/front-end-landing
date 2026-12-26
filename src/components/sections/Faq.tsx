@@ -1,45 +1,34 @@
-import { Container } from "@/components/layout/Container"
+import { Section } from "@/components/layout/Section"
+import { Reveal } from "@/components/ui/Reveal"
 
 export type FaqItem = { q: string; a: string }
 
-/** FAQ list: question/answer rows between hairlines (always open, as designed). */
-export function Faq({
-  title,
-  items,
-  size = "large",
-}: {
-  title: string
-  items: FaqItem[]
-  /** `large` is the home FAQ; `small` the brand/influencer FAQ that follows a stepper. */
-  size?: "large" | "small"
-}) {
-  const large = size === "large"
+/** 자주 묻는 질문 — 답이 늘 펼쳐져 있다. */
+export function Faq({ items }: { items: FaqItem[] }) {
   return (
-    <Container
-      as="section"
-      narrow
-      className={`flex flex-col gap-8 ${large ? "py-24" : "pb-24"}`}
-    >
-      <h2
-        className={`font-black tracking-[-0.03em] ${
-          large
-            ? "text-[clamp(28px,3.2vw,40px)]"
-            : "text-[clamp(26px,3vw,36px)]"
-        }`}
+    <Section narrow className="gap-8">
+      <Reveal
+        as="h2"
+        className="text-[clamp(28px,3.2vw,40px)] font-black tracking-[-0.03em] max-pc:text-[28px]"
       >
-        {title}
-      </h2>
+        자주 묻는 질문
+      </Reveal>
       <div className="flex flex-col border-t border-gray-3">
         {items.map(item => (
-          <div
+          <Reveal
             key={item.q}
             className="flex flex-col gap-2 border-b border-gray-3 py-6"
           >
-            <h3 className="text-[18px] font-bold">{item.q}</h3>
-            <p className="text-[16px] leading-[1.7] text-gray-7">{item.a}</p>
-          </div>
+            <h3 className="text-[18px] font-bold max-pc:text-[17px] max-pc:leading-[1.45]">
+              <span className="mr-2 text-accent">Q.</span>
+              {item.q}
+            </h3>
+            <p className="text-[16px] leading-[1.7] text-gray-7 max-pc:text-[15px] max-pc:leading-[1.65]">
+              {item.a}
+            </p>
+          </Reveal>
         ))}
       </div>
-    </Container>
+    </Section>
   )
 }
