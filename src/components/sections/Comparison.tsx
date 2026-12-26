@@ -172,7 +172,7 @@ export function Comparison({
             ))}
             <span
               aria-hidden="true"
-              className={`absolute -bottom-px left-0 h-[3px] w-28 rounded-sm bg-accent transition-transform duration-400 ease-[cubic-bezier(.4,0,.2,1)] motion-reduce:transition-none max-pc:w-1/2 ${
+              className={`absolute -bottom-px left-0 h-[3px] w-28 rounded-sm bg-accent transition-transform duration-400 ease-[cubic-bezier(.4,0,.2,1)] max-pc:w-1/2 ${
                 current === 1
                   ? "translate-x-[120px] max-pc:translate-x-full"
                   : ""
@@ -187,7 +187,7 @@ export function Comparison({
       >
         {tabbed ? (
           <div
-            className={`flex w-[200%] items-start transition-transform duration-550 ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none ${current === 1 ? "-translate-x-1/2" : ""}`}
+            className={`flex w-[200%] items-start transition-transform duration-550 ease-[cubic-bezier(.65,0,.35,1)] ${current === 1 ? "-translate-x-1/2" : ""}`}
           >
             {groups.map((group, i) => (
               <div
