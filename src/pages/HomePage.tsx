@@ -145,7 +145,7 @@ const FAQ = [
 ]
 
 export function HomePage() {
-  usePageTitle("쇼룸즈 | 인플루언서 공동구매 통합 운영 플랫폼")
+  usePageTitle("쇼룸즈 - 인플루언서 공동구매 통합 운영 플랫폼")
 
   return (
     <>
