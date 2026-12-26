@@ -4,11 +4,9 @@ import {
   BarRow,
   Chip,
   ExampleCard,
-  LegendItem,
-  StackedBar,
   StatTile,
 } from "@/components/examples/ExampleParts"
-import { EXAMPLE as E } from "@/constants/placeholders"
+import { EXAMPLE as E, EXAMPLE_POST_FUNNEL } from "@/constants/placeholders"
 
 export function ShowroomSetupExample() {
   return (
@@ -93,7 +91,7 @@ export function ProposalExample() {
             거절
           </span>
           <span className="flex h-10 flex-[2] items-center justify-center rounded-[10px] bg-accent text-[13px] font-bold text-white">
-            스레드에서 협의하기
+            대화방에서 협의하기
           </span>
         </div>
       </ExampleCard>
@@ -163,7 +161,7 @@ export function RewardExample() {
           쇼룸 스튜디오 · 내 리워드
         </span>
         <Chip tone="info" className="px-2 py-1 text-[12px] font-bold">
-          정산 예정
+          지급 예정
         </Chip>
       </div>
       <div className="flex flex-col gap-2.5 text-[13px] text-gray-7">
@@ -197,13 +195,6 @@ export function RewardExample() {
     </ExampleCard>
   )
 }
-
-const FUNNEL = [
-  { flex: 37, color: "#F2456E", label: "내 공구 게시물 37%" },
-  { flex: 29, color: "#1A1B1F", label: "쇼룸 내부 탐색 29%" },
-  { flex: 25, color: "#FF9DB3", label: "프로필 쇼룸 링크 25%" },
-  { flex: 9, color: "#CED4DA", label: "상품 직접 링크 9%" },
-]
 
 export function ResultExample() {
   return (
@@ -255,19 +246,20 @@ export function ResultExample() {
       </div>
       <div className="flex flex-col gap-[7px]">
         <span className="text-[12px] font-bold text-gray-8">
-          쇼룸 유입 경로
+          게시물을 본 사람의 56%가 상품을 눌렀어요
         </span>
-        <StackedBar
-          className="h-2.5 rounded-[5px]"
-          parts={FUNNEL.map(f => [f.flex, f.color])}
-        />
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-gray-7">
-          {FUNNEL.map(f => (
-            <LegendItem key={f.label} color={f.color}>
-              {f.label}
-            </LegendItem>
-          ))}
-        </div>
+        {EXAMPLE_POST_FUNNEL.map(([label, percent, value]) => (
+          <BarRow
+            key={label}
+            label={label}
+            percent={percent}
+            value={value}
+            color="#F2456E"
+            labelWidth="80px"
+            valueWidth="46px"
+            className="text-[11.5px] text-gray-7"
+          />
+        ))}
       </div>
       <div className="flex items-center gap-2">
         <span className="flex-1 text-[10.5px] text-gray-5">

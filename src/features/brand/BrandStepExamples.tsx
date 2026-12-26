@@ -4,11 +4,9 @@ import {
   BarRow,
   Chip,
   ExampleCard,
-  LegendItem,
   SignatureRow,
-  StackedBar,
 } from "@/components/examples/ExampleParts"
-import { EXAMPLE as E } from "@/constants/placeholders"
+import { EXAMPLE as E, EXAMPLE_POST_FUNNEL } from "@/constants/placeholders"
 
 function Field({
   label,
@@ -153,13 +151,6 @@ export function SalesExample() {
   )
 }
 
-const FUNNEL = [
-  { flex: 38, color: "#1A1B1F", label: "쇼룸 내부 탐색 38%" },
-  { flex: 33, color: "#F2456E", label: "프로필 쇼룸 링크 33%" },
-  { flex: 15, color: "#FF9DB3", label: "공구 게시물 링크 15%" },
-  { flex: 14, color: "#C7C9D1", label: "상품 직접 링크 14%" },
-]
-
 export function ResultExample() {
   return (
     <ExampleCard
@@ -179,10 +170,10 @@ export function ResultExample() {
           </span>
         </div>
         <Chip
-          tone="info"
+          tone="success"
           className="flex-none px-2 py-[3px] text-[11px] font-bold"
         >
-          지급 예정
+          정산 완료
         </Chip>
       </div>
       <div className="grid grid-cols-4 gap-1.5">
@@ -226,19 +217,21 @@ export function ResultExample() {
       </div>
       <div className="flex flex-col gap-[7px]">
         <span className="text-[12px] font-bold text-console-text-3">
-          쇼룸 유입 경로
+          게시물을 본 사람의 56%가 상품을 눌렀어요
         </span>
-        <StackedBar
-          className="h-2.5 rounded-[5px]"
-          parts={FUNNEL.map(f => [f.flex, f.color])}
-        />
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-console-text-2">
-          {FUNNEL.map(f => (
-            <LegendItem key={f.label} color={f.color}>
-              {f.label}
-            </LegendItem>
-          ))}
-        </div>
+        {EXAMPLE_POST_FUNNEL.map(([label, percent, value]) => (
+          <BarRow
+            key={label}
+            label={label}
+            percent={percent}
+            value={value}
+            color="#F2456E"
+            labelWidth="80px"
+            valueWidth="46px"
+            trackColor="#F1F2F4"
+            className="text-[11.5px] text-console-text-2"
+          />
+        ))}
       </div>
       <div className="flex items-center gap-2">
         <span className="flex-1 text-[10.5px] text-console-faint">

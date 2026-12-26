@@ -13,9 +13,9 @@ import {
 export const HOME_FLOW_STEPS: StepperStep[] = [
   {
     title: "연결 · 협의",
-    desc: "인플루언서와 연결하고 소통 스레드에서 조건을 협의합니다.",
+    desc: "인플루언서와 연결하고 대화방에서 조건을 협의합니다.",
     detail:
-      "쇼룸명 검색이나 연결 코드로 인플루언서와 연결하고, DM 대신 소통 스레드에서 기간·공구가 같은 조건을 맞춥니다.",
+      "쇼룸명이나 @아이디로 인플루언서를 찾아 연결하고, DM 대신 대화방에서 기간·공구가 같은 조건을 맞춥니다.",
     example: <NegotiationExample />,
   },
   {

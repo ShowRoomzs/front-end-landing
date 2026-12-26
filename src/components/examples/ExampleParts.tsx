@@ -163,22 +163,6 @@ export function BarRow({
   )
 }
 
-/** Legend entry for a stacked bar. */
-export function LegendItem({
-  color,
-  children,
-}: {
-  color: string
-  children: ReactNode
-}) {
-  return (
-    <span className="flex items-center gap-[5px]">
-      <span className="h-2 w-2 rounded-[2px]" style={{ background: color }} />
-      {children}
-    </span>
-  )
-}
-
 /** 「브랜드 서명 ✓ · 인플루언서 서명 ✓」 row of the contract examples. */
 export function SignatureRow() {
   return (

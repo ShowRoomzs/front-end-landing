@@ -50,11 +50,10 @@ const ROWS = [
 // The period column hides on mobile but the 4-column track stays (as designed).
 const GRID = "grid grid-cols-[1.7fr_1.2fr_1fr_0.7fr] gap-2.5"
 
-const FUNNEL: [number, string][] = [
-  [38, "#1A1B1F"],
-  [33, "#F2456E"],
-  [15, "#FF9DB3"],
-  [14, "#CED4DA"],
+/** 콘텐츠 성과 — 게시물을 본 사람 중 상품을 누른 비율 */
+const POST_TO_PRODUCT: [number, string][] = [
+  [56, "#F2456E"],
+  [44, "#F1F3F5"],
 ]
 
 const RESULT_TILES = [
@@ -175,8 +174,10 @@ export function BrandConsoleExample() {
           ))}
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-[10.5px] text-gray-6">유입 경로</span>
-          <StackedBar className="h-2 rounded" parts={FUNNEL} />
+          <span className="text-[10.5px] text-gray-6">
+            게시물 본 사람의 56%가 상품 클릭
+          </span>
+          <StackedBar className="h-2 rounded" parts={POST_TO_PRODUCT} />
         </div>
       </div>
     </div>

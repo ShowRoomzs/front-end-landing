@@ -27,7 +27,7 @@ const CTA_LABEL = "인플루언서 신청하기"
 const BENEFITS = [
   {
     title: "제안부터 협의까지 한 곳에서",
-    desc: "브랜드 제안을 받고, DM 대신 소통 스레드에서 조건을 맞춥니다.",
+    desc: "브랜드 제안을 받고, DM 대신 대화방에서 조건을 맞춥니다.",
   },
   {
     title: "계약서, 혼자 검토하지 않아도",
@@ -167,7 +167,9 @@ export function InfluencerPage() {
               쇼룸에서 시작하세요
             </>
           }
-          lead={decided(P.influencerBetaLine) ? P.influencerBetaLine : undefined}
+          lead={
+            decided(P.influencerBetaLine) ? P.influencerBetaLine : undefined
+          }
           cta={{ label: CTA_LABEL, to: STUDIO_LOGIN_URL }}
           secondary={
             <DeckButton
